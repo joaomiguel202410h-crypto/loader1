@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poze Methods</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #7289DA;
+            --primary-dark: #5B6EAE;
+            --secondary: #2C2F33;
+            --secondary-light: #36393F;
+            --accent: #43B581;
+            --accent-dark: #3CA374;
+            --danger: #ED4245;
+            --warning: #FAA61A;
+            --text: #FFFFFF;
+            --text-muted: #B9BBBE;
+            --border: #202225;
+            --card-bg: rgba(32, 34, 37, 0.8);
+            --gradient: linear-gradient(135deg, #7289DA 0%, #5B6EAE 100%);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 15px 50px rgba(0, 0, 0, 0.4);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1d21 0%, #0c0e10 100%);
+            color: var(--text);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Efeitos de partículas no fundo */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        /* Tela de Login/Cadastro */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .auth-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+            z-index: 2;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .logo h1 {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+        
+        .form-group input {
+            padding: 16px 18px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(114, 137, 218, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .auth-btn {
+            padding: 16px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            letter-spacing: 0.3px;
+        }
+        
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(114, 137, 218, 0.4);
+        }
+        
+        .auth-btn:active {
+            transform: translateY(0);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .divider span {
+            padding: 0 15px;
+        }
+        
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        /* Estilo personalizado para o botão do Google */
+        #google-login-custom, #google-register-custom {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            width: 100%;
+        }
+        
+        #google-login-custom:hover, #google-register-custom:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        #google-login-custom i, #google-register-custom i {
+            font-size: 1.2rem;
+        }
+        
+        /* Container para o botão oficial do Google */
+        .google-btn-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        .google-btn-container div {
+            width: 100% !important;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .google-btn-container div iframe {
+            width: 100% !important;
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            text-decoration: none;
+            width: 100%;
+        }
+        
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .social-btn.discord {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .social-btn.discord:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        
+        .social-btn i {
+            font-size: 1.2rem;
+        }
+        
+        .toggle-auth {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        
+        .toggle-auth a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-left: 5px;
+        }
+        
+        .toggle-auth a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Dashboard após login */
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        /* Header */
+        .dashboard-header {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .header-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Navegação */
+        .nav-tabs {
+            display: flex;
+            gap: 2px;
+            background: var(--secondary);
+            border-radius: 10px;
+            padding: 4px;
+        }
+        
+        .nav-tab {
+            padding: 12px 28px;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+        }
+        
+        .nav-tab.active {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 12px rgba(114, 137, 218, 0.3);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        
+        .user-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 3px solid var(--secondary-light);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .user-status {
+            color: var(--accent);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 2px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(237, 66, 69, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* Conteúdo principal */
+        .dashboard-content {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--card-bg);
+            border-right: 1px solid var(--border);
+            padding: 25px 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .server-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .server-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 15px rgba(114, 137, 218, 0.3);
+        }
+        
+        .server-details {
+            flex: 1;
+        }
+        
+        .server-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .server-stats {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .channels {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+        
+        .channel-title {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .channel {
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-muted);
+        }
+        
+        .channel:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+        }
+        
+        .channel.active {
+            background: rgba(114, 137, 218, 0.15);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .channel i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Conteúdo principal */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .tab-content {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-content.active {
+            display: flex;
+        }
+        
+        /* Tela de boas-vindas (Início) */
+        .welcome-section {
+            text-align: center;
+            margin: auto;
+            max-width: 800px;
+            padding: 40px 20px;
+        }
+        
+        .welcome-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.2;
+        }
+        
+        .welcome-section p {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .join-discord-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 22px 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .join-discord-btn:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(114, 137, 218, 0.4);
+        }
+        
+        .join-discord-btn i {
+            font-size: 1.5rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 70px;
+        }
+        
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(114, 137, 218, 0.3);
+            box-shadow: var(--shadow);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(114, 137, 218, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Outras abas */
+        .tab-header {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .tab-content-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .faq-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        
+        .faq-item:hover {
+            border-color: rgba(114, 137, 218, 0.3);
+        }
+        
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .faq-question i {
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(90deg);
+        }
+        
+        .script-item, .log-item {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+        
+        .script-item:hover, .log-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .script-info, .log-info {
+            flex: 1;
+        }
+        
+        .script-name, .log-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .script-desc, .log-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .script-meta, .log-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .script-actions, .log-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .action-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .download-btn {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .download-btn:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+        
+        .view-btn {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .view-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1200px) {
+            .dashboard-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                max-height: none;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            
+            .channels {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .channel {
+                padding: 10px 15px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .nav-tab {
+                flex: 1;
+                min-width: 140px;
+                text-align: center;
+            }
+            
+            .welcome-section h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .auth-card {
+                padding: 40px 25px;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .header-left {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+            
+            .nav-tabs {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .nav-tab {
+                padding: 10px 15px;
+                font-size: 0.85rem;
+            }
+            
+            .user-info {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .welcome-section h1 {
+                font-size: 2.3rem;
+            }
+            
+            .join-discord-btn {
+                padding: 18px 35px;
+                font-size: 1.1rem;
+            }
+            
+            .script-item, .log-item {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .script-actions, .log-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo h1 {
+                font-size: 2.2rem;
+            }
+            
+            .social-login {
+                flex-direction: column;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-header {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efeito de partículas no fundo -->
+    <div id="particles-js"></div>
+    
+    <!-- Tela de Login -->
+    <div id="login-screen" class="auth-container">
+        <div class="auth-card">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h1>Poze Methods</h1>
+                <p>Acesso à comunidade exclusiva</p>
+            </div>
+            
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" placeholder="seu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" placeholder="Sua senha" required>
+                </div>
+                
+                <button type="submit" class="auth-btn">Entrar na Comunidade</button>
+                
+                <div class="divider">
+                    <span>Ou continue com</span>
+                </div>
+                
+                <div class="social-login">
+                    <!-- BOTÃO DO DISCORD COM SEU LINK ESPECÍFICO -->
+                    <a href="https://discord.com/oauth2/authorize?client_id=1469841682101960886&integration_type=0&scope=applications.commands" class="social-btn discord">
+                        <i class="fab fa-discord"></i>
+                        Entrar com Discord
+                    </a>
+                    
+                    <!-- BOTÃO DO GOOGLE OFICIAL -->
+                    <div class="google-btn-container" id="google-login-container"></div>
+                </div>
+                
+                <div class="toggle-auth">
+                    Não tem uma conta? <a id="show-register">Cadastre-se aqui</a>
+                </div>
+            </form>
+            
+            <form id="register-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="register-name">Nome de usuário</label>
+                    <input type="text" id="register-name" placeholder="Seu nome de usuário" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-email">E-mail</label>
+                    <input type="email" id="register-email" placeholder="seu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password">Senha</label>
+                    <input type="password" id="register-password" placeholder="Crie uma senha forte" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirmar senha</label>
+                    <input type="password" id="register-confirm-password" placeholder="Confirme sua senha" required>
+                </div>
+                
+                <button type="submit" class="auth-btn">Criar Conta</button>
+                
+                <div class="divider">
+                    <span>Ou cadastre-se com</span>
+                </div>
+                
+                <div class="social-login">
+                    <!-- BOTÃO DO DISCORD COM SEU LINK ESPECÍFICO PARA CADASTRO -->
+                    <a href="https://discord.com/oauth2/authorize?client_id=1469841682101960886&integration_type=0&scope=applications.commands" class="social-btn discord">
+                        <i class="fab fa-discord"></i>
+                        Cadastrar com Discord
+                    </a>
+                    
+                    <!-- BOTÃO DO GOOGLE OFICIAL PARA CADASTRO -->
+                    <div class="google-btn-container" id="google-register-container"></div>
+                </div>
+                
+                <div class="toggle-auth">
+                    Já tem uma conta? <a id="show-login">Faça login aqui</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Dashboard após login -->
+    <div id="dashboard-screen" class="dashboard-container hidden">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="header-logo">Poze Methods</div>
+                <div class="nav-tabs">
+                    <button class="nav-tab active" data-tab="home">Início</button>
+                    <button class="nav-tab" data-tab="faq">FAQ</button>
+                    <button class="nav-tab" data-tab="scripts">Scripts</button>
+                    <button class="nav-tab" data-tab="executors">Executores</button>
+                    <button class="nav-tab" data-tab="logs">Logs</button>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">PM</div>
+                <div class="user-details">
+                    <div class="user-name" id="user-name">Usuário</div>
+                    <div class="user-status">
+                        <span class="status-dot"></span>
+                        <span id="user-status">Online</span>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </header>
+        
+        <!-- Conteúdo principal -->
+        <div class="dashboard-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="server-info">
+                    <div class="server-icon">
+                        <i class="fab fa-discord"></i>
+                    </div>
+                    <div class="server-details">
+                        <div class="server-name">Poze Methods</div>
+                        <div class="server-stats">
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span>1,247 membros</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-circle"></i>
+                                <span>127 online</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="channels">
+                    <div class="channel-title">Canais de Texto</div>
+                    <div class="channel active">
+                        <i class="fas fa-hashtag"></i>
+                        <span>geral</span>
+                    </div>
+                    <div class="channel">
+                        <i class="fas fa-hashtag"></i>
+                        <span>scripts</span>
+                    </div>
+                    <div class="channel">
+                        <i class="fas fa-hashtag"></i>
+                        <span>suporte</span>
+                    </div>
+                    <div class="channel">
+                        <i class="fas fa-hashtag"></i>
+                        <span>anúncios</span>
+                    </div>
+                    
+                    <div class="channel-title">Canais de Voz</div>
+                    <div class="channel">
+                        <i class="fas fa-volume-up"></i>
+                        <span>Geral 🔊</span>
+                    </div>
+                    <div class="channel">
+                        <i class="fas fa-volume-up"></i>
+                        <span>Jogando 🎮</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Conteúdo das abas -->
+            <div class="main-content">
+                <!-- Início -->
+                <div id="home-tab" class="tab-content active">
+                    <div class="welcome-section">
+                        <h1>Bem-vindo ao Poze Methods!</h1>
+                        <p>Faça parte da nossa comunidade exclusiva no Discord para acessar scripts premium, executores otimizados, logs detalhados e muito mais. Conecte-se com centenas de desenvolvedores e entusiastas.</p>
+                        
+                        <button class="join-discord-btn" id="join-discord-btn">
+                            <i class="fab fa-discord"></i>
+                            Junte-se ao Discord Do Nosso Grupo!
+                        </button>
+                        
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <h3>Scripts Exclusivos</h3>
+                                <p>Acesso a scripts premium testados e otimizados para diversas plataformas e jogos.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <h3>Executores</h3>
+                                <p>Os melhores executores recomendados e configurados para máxima performance.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-history"></i>
+                                </div>
+                                <h3>Logs Detalhados</h3>
+                                <p>Registros completos de atividades, atualizações e acessos em tempo real.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <h3>Suporte 24/7</h3>
+                                <p>Equipe dedicada para ajudar com quaisquer problemas ou dúvidas técnicas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ -->
+                <div id="faq-tab" class="tab-content">
+                    <h2 class="tab-header">Perguntas Frequentes</h2>
+                    
+                    <div class="tab-content-section">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                O que é o Poze Methods?
+                            </div>
+                            <div class="faq-answer">Poze Methods é uma comunidade premium dedicada ao desenvolvimento, compartilhamento e otimização de scripts e ferramentas para automação e melhorias em diversas plataformas, com foco especial em Roblox e ambientes de jogos.</div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                Como acessar os scripts exclusivos?
+                            </div>
+                            <div class="faq-answer">Após fazer login e entrar no nosso servidor do Discord, você terá acesso à aba "Scripts" onde encontrará uma lista completa e organizada. Basta clicar no botão "Download" correspondente ao script desejado. Alguns scripts podem requerer níveis específicos de acesso dentro da comunidade.</div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                Quais executores são recomendados?
+                            </div>
+                            <div class="faq-answer">Na aba "Executores" você encontrará uma lista atualizada regularmente com os executores mais confiáveis, estáveis e com melhor performance. Cada executor inclui informações detalhadas sobre compatibilidade, requisitos do sistema e instruções de uso específicas.</div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                Como funciona o login com Google?
+                            </div>
+                            <div class="faq-answer">Usamos a API oficial do Google Identity Services para autenticação segura. Ao clicar no botão "Entrar com Google", você será redirecionado para a página de autenticação do Google. Após autorizar, retornamos ao site com suas informações básicas de perfil (nome, e-mail e foto) de forma segura e privada.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scripts -->
+                <div id="scripts-tab" class="tab-content">
+                    <h2 class="tab-header">Scripts Disponíveis</h2>
+                    
+                    <div class="tab-content-section">
+                        <div class="script-item">
+                            <div class="script-info">
+                                <div class="script-name">Infinite Yield</div>
+                                <div class="script-desc">Admin commands completo com mais de 100 funções diferentes</div>
+                                <div class="script-meta">
+                                    <div class="meta-item"><i class="fas fa-download"></i> 2,543 downloads</div>
+                                    <div class="meta-item"><i class="fas fa-star"></i> 4.9/5.0</div>
+                                    <div class="meta-item"><i class="fas fa-calendar"></i> Atualizado: 15/03/2024</div>
+                                </div>
+                            </div>
+                            <div class="script-actions">
+                                <button class="action-btn download-btn"><i class="fas fa-download"></i> Download</button>
+                                <button class="action-btn view-btn"><i class="fas fa-eye"></i> Detalhes</button>
+                            </div>
+                        </div>
+                        
+                        <div class="script-item">
+                            <div class="script-info">
+                                <div class="script-name">Dark Hub</div>
+                                <div class="script-desc">Hub universal com suporte a múltiplos jogos</div>
+                                <div class="script-meta">
+                                    <div class="meta-item"><i class="fas fa-download"></i> 1,872 downloads</div>
+                                    <div class="meta-item"><i class="fas fa-star"></i> 4.7/5.0</div>
+                                    <div class="meta-item"><i class="fas fa-calendar"></i> Atualizado: 10/03/2024</div>
+                                </div>
+                            </div>
+                            <div class="script-actions">
+                                <button class="action-btn download-btn"><i class="fas fa-download"></i> Download</button>
+                                <button class="action-btn view-btn"><i class="fas fa-eye"></i> Detalhes</button>
+                            </div>
+                        </div>
+                        
+                        <div class="script-item">
+                            <div class="script-info">
+                                <div class="script-name">Poze ESP</div>
+                                <div class="script-desc">ESP avançado com visão através das paredes e radar</div>
+                                <div class="script-meta">
+                                    <div class="meta-item"><i class="fas fa-download"></i> 3,210 downloads</div>
+                                    <div class="meta-item"><i class="fas fa-star"></i> 4.8/5.0</div>
+                                    <div class="meta-item"><i class="fas fa-calendar"></i> Atualizado: 20/03/2024</div>
+                                </div>
+                            </div>
+                            <div class="script-actions">
+                                <button class="action-btn download-btn"><i class="fas fa-download"></i> Download</button>
+                                <button class="action-btn view-btn"><i class="fas fa-eye"></i> Detalhes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Executores -->
+                <div id="executors-tab" class="tab-content">
+                    <h2 class="tab-header">Executores Recomendados</h2>
+                    
+                    <div class="tab-content-section">
+                        <div class="script-item">
+                            <div class="script-info">
+                                <div class="script-name">Synapse X</div>
+                                <div class="script-desc">Executor premium com alta performance e estabilidade</div>
+                                <div class="script-meta">
+                                    <div class="meta-item"><i class="fas fa-check-circle"></i> Windows 10/11</div>
+                                    <div class="meta-item"><i class="fas fa-bolt"></i> Alta velocidade</div>
+                                    <div class="meta-item"><i class="fas fa-shield-alt"></i> Proteção anti-ban</div>
+                                </div>
+                            </div>
+                            <div class="script-actions">
+                                <button class="action-btn download-btn"><i class="fas fa-download"></i> Download</button>
+                                <button class="action-btn view-btn"><i class="fas fa-eye"></i> Guia</button>
+                            </div>
+                        </div>
+                        
+                        <div class="script-item">
+                            <div class="script-info">
+                                <div class="script-name">Script-Ware</div>
+                                <div class="script-desc">Executor médio com boa compatibilidade</div>
+                                <div class="script-meta">
+                                    <div class="meta-item"><i class="fas fa-check-circle"></i> Windows/Mac</div>
+                                    <div class="meta-item"><i class="fas fa-bolt"></i> Velocidade média</div>
+                                    <div class="meta-item"><i class="fas fa-plug"></i> Suporte a DLL</div>
+                                </div>
+                            </div>
+                            <div class="script-actions">
+                                <button class="action-btn download-btn"><i class="fas fa-download"></i> Download</button>
+                                <button class="action-btn view-btn"><i class="fas fa-eye"></i> Guia</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Logs -->
+                <div id="logs-tab" class="tab-content">
+                    <h2 class="tab-header">Logs de Atividades</h2>
+                    
+                    <div class="tab-content-section">
+                        <div class="log-item">
+                            <div class="log-info">
+                                <div class="log-name">Novo script adicionado: Poze ESP v2.1</div>
+                                <div class="log-desc">Script de ESP atualizado com novos recursos e otimizações</div>
+                                <div class="log-meta">
+                                    <div class="meta-item"><i class="fas fa-user"></i> Admin</div>
+                                    <div class="meta-item"><i class="fas fa-clock"></i> Hoje, 14:32</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="log-item">
+                            <div class="log-info">
+                                <div class="log-name">Usuário "DarkPlayer" baixou Infinite Yield</div>
+                                <div class="log-desc">Download realizado com sucesso</div>
+                                <div class="log-meta">
+                                    <div class="meta-item"><i class="fas fa-user"></i> DarkPlayer</div>
+                                    <div class="meta-item"><i class="fas fa-clock"></i> Hoje, 12:15</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Inicializar partículas no fundo
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: "#7289DA" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.3, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#7289DA",
+                        opacity: 0.2,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "grab" },
+                        onclick: { enable: true, mode: "push" }
+                    }
+                }
+            });
+        });
+
+        // Elementos da interface
+        const loginScreen = document.getElementById('login-screen');
+        const dashboardScreen = document.getElementById('dashboard-screen');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const showRegisterBtn = document.getElementById('show-register');
+        const showLoginBtn = document.getElementById('show-login');
+        const logoutBtn = document.getElementById('logout-btn');
+        const joinDiscordBtn = document.getElementById('join-discord-btn');
+        const googleLoginContainer = document.getElementById('google-login-container');
+        const googleRegisterContainer = document.getElementById('google-register-container');
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const userAvatar = document.getElementById('user-avatar');
+        const userName = document.getElementById('user-name');
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        // Dados do usuário (simulado)
+        let currentUser = null;
+        
+        // Alternar entre login e cadastro
+        showRegisterBtn.addEventListener('click', () => {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+        });
+        
+        showLoginBtn.addEventListener('click', () => {
+            registerForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+        });
+        
+        // Login com formulário
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (email && password) {
+                // Simular login bem-sucedido
+                currentUser = {
+                    name: email.split('@')[0],
+                    email: email,
+                    avatarText: email.substring(0, 2).toUpperCase()
+                };
+                
+                loginScreen.classList.add('hidden');
+                dashboardScreen.classList.remove('hidden');
+                
+                // Atualizar informações do usuário
+                userName.textContent = currentUser.name;
+                userAvatar.textContent = currentUser.avatarText;
+                
+                // Limpar formulário
+                loginForm.reset();
+            } else {
+                alert('Por favor, preencha todos os campos!');
+            }
+        });
+        
+        // Cadastro com formulário
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            if (name && email && password && confirmPassword) {
+                if (password !== confirmPassword) {
+                    alert('As senhas não coincidem!');
+                    return;
+                }
+                
+                // Simular cadastro bem-sucedido
+                currentUser = {
+                    name: name,
+                    email: email,
+                    avatarText: name.substring(0, 2).toUpperCase()
+                };
+                
+                loginScreen.classList.add('hidden');
+                dashboardScreen.classList.remove('hidden');
+                
+                // Atualizar informações do usuário
+                userName.textContent = currentUser.name;
+                userAvatar.textContent = currentUser.avatarText;
+                
+                // Limpar formulário
+                registerForm.reset();
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            } else {
+                alert('Por favor, preencha todos os campos!');
+            }
+        });
+
+        // Configuração do Google Identity Services
+        // SUBSTITUA ESTE CLIENT_ID PELO SEU DA GOOGLE CLOUD CONSOLE
+        const CLIENT_ID = 'SEU_CLIENT_ID_AQUI.apps.googleusercontent.com';
+        
+        function handleCredentialResponse(response) {
+            console.log('Login com Google realizado!', response);
+            
+            // Decodificar o token JWT para obter informações do usuário
+            const responsePayload = decodeJwtResponse(response.credential);
+            
+            // Simular login com Google
+            currentUser = {
+                name: responsePayload.name,
+                email: responsePayload.email,
+                avatarText: responsePayload.name.substring(0, 2).toUpperCase(),
+                picture: responsePayload.picture
+            };
+            
+            // Mostrar dashboard
+            loginScreen.classList.add('hidden');
+            dashboardScreen.classList.remove('hidden');
+            
+            // Atualizar informações do usuário
+            userName.textContent = currentUser.name;
+            userAvatar.textContent = currentUser.avatarText;
+            
+            // Se tiver foto, atualizar avatar
+            if (currentUser.picture) {
+                userAvatar.style.backgroundImage = `url(${currentUser.picture})`;
+                userAvatar.style.backgroundSize = 'cover';
+                userAvatar.textContent = '';
+            }
+            
+            // Se estiver na tela de cadastro, voltar para login
+            if (!registerForm.classList.contains('hidden')) {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                registerForm.reset();
+            }
+        }
+        
+        function decodeJwtResponse(token) {
+            // Decodificar token JWT (parte do payload)
+            const base64Url = token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            
+            return JSON.parse(jsonPayload);
+        }
+        
+        // Inicializar botões do Google
+        google.accounts.id.initialize({
+            client_id: CLIENT_ID,
+            callback: handleCredentialResponse,
+            auto_select: false,
+            cancel_on_tap_outside: false
+        });
+        
+        // Renderizar botão do Google para login
+        google.accounts.id.renderButton(
+            googleLoginContainer,
+            { 
+                theme: "filled_black", 
+                size: "large",
+                width: "100%",
+                text: "signin_with",
+                logo_alignment: "left"
+            }
+        );
+        
+        // Renderizar botão do Google para cadastro
+        google.accounts.id.renderButton(
+            googleRegisterContainer,
+            { 
+                theme: "filled_black", 
+                size: "large",
+                width: "100%",
+                text: "signup_with",
+                logo_alignment: "left"
+            }
+        );
+        
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            dashboardScreen.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            
+            // Resetar avatar
+            userAvatar.style.backgroundImage = '';
+            userAvatar.textContent = 'PM';
+        });
+        
+        // Botão "Junte-se ao Discord"
+        joinDiscordBtn.addEventListener('click', () => {
+            alert('Redirecionando para o servidor do Discord...');
+            window.open('https://discord.gg/example', '_blank');
+        });
+        
+        // Navegação entre abas
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remover classe active de todas as abas
+                navTabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Adicionar classe active na aba clicada
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Canais do Discord
+        const channels = document.querySelectorAll('.channel');
+        channels.forEach(channel => {
+            channel.addEventListener('click', () => {
+                channels.forEach(c => c.classList.remove('active'));
+                channel.classList.add('active');
+            });
+        });
+        
+        // FAQ interativo
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Botões de ação (scripts, executores, logs)
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Download iniciado! Em uma implementação real, isso baixaria o arquivo.');
+            });
+        });
+        
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Detalhes do item serão exibidos em breve!');
+            });
+        });
+    </script>
+</body>
+</html>
